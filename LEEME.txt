@@ -1,0 +1,31 @@
+TarkiPay
+
+Abrir en Visual Studio Code
+
+Abre esta carpeta y ejecuta index.html con Live Server. Si tienes Python,
+puedes iniciar el sitio desde esta carpeta con:
+
+    python -m http.server 8000 --bind 127.0.0.1
+
+Abre http://127.0.0.1:8000/ en el navegador. El servidor HTTP permite cargar
+los fragmentos de la página.
+
+Dónde editar
+
+  index.html                Entrada del sitio
+  components/secciones/     Contenido de la landing y demo de escritorio
+  components/compartidos/   Menú, pie de página y ventanas informativas
+  pages/                    Demo móvil, contacto, privacidad y términos
+  css/                      Estilos por sección, página y componente
+  js/                       Navegación, formularios e interacciones
+  js/demo/                  Reglas, vistas y datos de ejemplo de ambas demos
+  assets/                   Imágenes, tipografía y licencia
+
+Publicar
+
+Sube el contenido de esta carpeta a un alojamiento estático y conserva la
+estructura. index.html debe quedar en la raíz de publicación.
+
+Las demos usan datos ficticios. Escritorio guarda cambios en el navegador y
+móvil los conserva mientras está abierta la página. Los formularios de
+contacto validan los datos en el navegador.

@@ -1,0 +1,276 @@
+/* Puesta en marcha */
+
+#onboarding {
+  background: #FFFFFF;
+  padding-block: 96px;
+  border-top: 1px solid #ECEAF4;
+}
+
+.tp-eyebrow-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--indigo-primary);
+  background: #F0EDFF;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.tp-onboarding-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.tp-onb-card {
+  background: #F6F8FC;
+  border: 1px solid #E7E3F3;
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.tp-onb-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(33, 22, 61, 0.06);
+}
+
+.tp-onb-visual {
+  height: 196px;
+  background: #FFFFFF;
+  border: 1px solid #ECE9F6;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Paso 1: Perfil negocio */
+.tp-onb-mock-field {
+  background: #F6F8FC;
+  border: 1px solid #E2DEF0;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.tp-onb-mock-field small {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dimmed);
+  margin-bottom: 3px;
+}
+
+.tp-onb-mock-field strong {
+  font-size: 15px;
+  color: #201B35;
+}
+
+.tp-onb-safe-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: #E8F6EE;
+  color: #067647;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tp-onb-safe-badge svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Paso 2: Billeteras */
+.tp-onb-wallet-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #F6F8FC;
+}
+
+.tp-onb-wallet-row strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.tp-onb-wallet-row small {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dimmed);
+  margin-top: 2px;
+}
+
+.tp-onb-switch {
+  margin-left: auto;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--indigo-primary);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tp-onb-switch::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  top: 3px;
+  right: 3px;
+}
+
+.tp-onb-perm-note {
+  font-size: 12px;
+  color: #472AD9;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Paso 3: Código Box */
+.tp-onb-code-box {
+  text-align: center;
+  background: #F6F8FC;
+  border: 1px dashed #C7BCEB;
+  border-radius: 11px;
+  padding: 14px 12px;
+}
+
+.tp-onb-code-box small {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dimmed);
+  margin-bottom: 8px;
+}
+
+.tp-onb-digits {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.tp-onb-digits span {
+  width: 30px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: #FFFFFF;
+  border: 1px solid #DFD9F2;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #201B35;
+}
+
+.tp-onb-digits b {
+  color: var(--indigo-primary);
+  padding-inline: 2px;
+}
+
+.tp-onb-sound-ready {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #361FA8;
+}
+
+.tp-onb-pulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal-bright);
+  box-shadow: 0 0 0 4px rgba(17, 181, 164, 0.22);
+}
+
+/* Títulos y cuerpo de cada tarjeta */
+.tp-onb-step-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.tp-onb-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--indigo-primary);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tp-onb-step-head h3 {
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  margin: 0;
+}
+
+.tp-onb-card>p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-dimmed);
+  margin: 0;
+}
+
+.tp-onb-footer {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.tp-btn-as-link {
+  background: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+@media (max-width: 960px) {
+  .tp-onboarding-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 540px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  #onboarding {
+    padding-block: 56px;
+  }
+
+  .tp-onboarding-grid {
+    gap: 16px;
+  }
+
+  .tp-onb-card {
+    padding: 16px;
+  }
+
+  .tp-onb-visual {
+    height: auto;
+    min-height: 170px;
+    padding: 12px;
+  }
+}

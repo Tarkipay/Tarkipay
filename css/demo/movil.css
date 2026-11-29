@@ -1,0 +1,593 @@
+/* Paleta y página */
+.demo-movil {
+  --app-fondo: #f7f8fc;
+  --app-tinta: #0f172a;
+  --app-secundario: #465672;
+  --app-linea: #dce1ec;
+  --app-noche: #171339;
+  --app-marca: #5b3df5;
+  --app-accion: #0b61dc;
+  --app-suave: #efebff;
+  --app-verde: #067647;
+  --app-verde-suave: #e8f7f1;
+  --app-ancho: 540px;
+  background: #e6eaf3;
+  color: var(--app-tinta);
+  font-size: 14px;
+}
+
+html:has(.demo-movil) {
+  scroll-padding-bottom: 84px;
+  scroll-padding-top: 70px;
+  scroll-behavior: auto;
+}
+
+.demo-movil [hidden] {
+  display: none;
+}
+
+.app-demo {
+  width: min(100%, var(--app-ancho));
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: var(--app-fondo);
+}
+
+.app-cabecera {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: env(safe-area-inset-top) 16px 0;
+  border-bottom: 1px solid var(--app-linea);
+  background: #fff;
+}
+
+.app-cabecera a {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+}
+
+.app-cabecera img {
+  display: block;
+  object-fit: contain;
+}
+
+.app-icono-boton {
+  width: 48px;
+  border-radius: 14px;
+  background: var(--app-suave);
+  color: var(--app-tinta);
+}
+
+.app-contenido {
+  position: relative;
+  isolation: isolate;
+  padding: 20px clamp(14px, 5vw, 20px) calc(88px + env(safe-area-inset-bottom));
+}
+
+.app-contenido::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 130px;
+  border-radius: 0 0 24px 24px;
+  background: var(--app-noche);
+  content: '';
+}
+
+.app-vista {
+  display: grid;
+  gap: 12px;
+}
+
+.app-encabezado {
+  color: #fff;
+}
+
+.demo-movil h1,
+.demo-movil h2 {
+  margin: 0;
+  color: inherit;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.demo-movil h1,
+.demo-movil dialog h2 {
+  font-size: 26px;
+}
+
+.demo-movil h2 {
+  font-size: 17px;
+}
+
+.app-encabezado p {
+  margin-top: 4px;
+  color: var(--app-suave);
+  overflow-wrap: anywhere;
+}
+
+.app-ficha {
+  padding: 18px 20px;
+  border-radius: 16px 0 16px 16px;
+  background: url('../../assets/img/demo/pliegue.svg') right top / 36px 36px no-repeat var(--app-marca);
+  color: #fff;
+  box-shadow: 0 8px 24px #17133919;
+}
+
+.app-ficha-oscura {
+  background-color: var(--app-noche);
+}
+
+.app-ficha h2 {
+  padding-right: 18px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-ficha strong {
+  display: block;
+  margin-block: 6px;
+  font-size: clamp(32px, 10vw, 44px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.app-ficha-oscura strong {
+  font-size: 32px;
+}
+
+.app-ficha p {
+  font-size: 13px;
+}
+
+.app-dos-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.app-metrica {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--app-suave);
+}
+
+.app-metrica strong {
+  display: block;
+  font-size: 25px;
+  line-height: 1.25;
+}
+
+.app-metrica-verde {
+  background: var(--app-verde-suave);
+}
+
+.app-metrica-verde strong {
+  color: var(--app-verde);
+}
+
+.app-metrica[data-desconectado] {
+  background: var(--app-suave);
+}
+
+.app-metrica[data-desconectado] strong {
+  color: var(--app-noche);
+}
+
+.app-box,
+.app-titulo-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.app-box img {
+  flex: none;
+  width: 82px;
+  height: 116px;
+}
+
+/* Botones, campos y fichas */
+.app-boton,
+.app-periodos button,
+.demo-movil input,
+.demo-movil select,
+.demo-movil summary {
+  min-height: 48px;
+  font-family: inherit;
+}
+
+.app-boton,
+.app-periodos button {
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.app-boton {
+  display: grid;
+  place-items: center;
+}
+
+.app-boton small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.app-primario {
+  min-height: 54px;
+  background: var(--app-accion);
+  color: #fff;
+}
+
+.app-suave {
+  background: var(--app-suave);
+  color: #38248d;
+}
+
+.app-blanco {
+  border-color: var(--app-linea);
+  background: #fff;
+}
+
+.app-peligro {
+  background: #fff0ef;
+  color: #a52821;
+}
+
+.app-ancho {
+  width: 100%;
+}
+
+.app-acciones {
+  align-items: stretch;
+}
+
+.app-estado,
+.app-descripcion,
+.app-lista-datos dt,
+.app-box small {
+  color: var(--app-secundario);
+}
+
+.app-estado,
+.app-error {
+  font-size: 13px;
+}
+
+.app-estado:empty,
+.app-error:empty {
+  display: none;
+}
+
+.app-error {
+  margin-top: 8px;
+  color: #a52821;
+}
+
+.demo-movil form > label,
+.demo-movil form .app-dos-columnas label {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.demo-movil input:not([type='checkbox']),
+.demo-movil select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid #a5aec2;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--app-tinta);
+  font-size: 16px;
+}
+
+.demo-movil input[type='checkbox'] {
+  flex: none;
+  width: 20px;
+  min-height: 20px;
+  accent-color: var(--app-marca);
+}
+
+.app-lista,
+.app-lista-separada {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-lista:not(.app-lista-separada) {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--app-linea);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.app-lista:not(.app-lista-separada) > li + li {
+  border-top: 1px solid var(--app-linea);
+}
+
+.app-fila,
+.app-tarjeta {
+  width: 100%;
+  padding: 12px;
+  background: #fff;
+  color: var(--app-tinta);
+}
+
+.app-fila {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 72px;
+  border: none;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-fila:focus-visible {
+  outline-offset: -3px;
+}
+
+.app-fila-enlace,
+.app-tarjeta {
+  border: 1px solid var(--app-linea);
+  border-radius: 13px;
+}
+
+.app-fila-enlace:not(li .app-fila-enlace) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.demo-movil form label.app-switch,
+.app-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  margin: 8px 0 0;
+}
+
+.app-fila small {
+  display: block;
+  color: var(--app-secundario);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.app-fila .app-estado-aviso {
+  color: var(--app-verde);
+}
+
+.app-fila .app-incompleto {
+  color: #984308;
+}
+
+.app-fila-importe {
+  text-align: right;
+}
+
+.app-monto {
+  font-size: clamp(15px, 4.5vw, 20px);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-origen {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--app-suave);
+  color: #38248d;
+  font-weight: 800;
+}
+
+.app-origen[data-billetera='Plin'] {
+  background: var(--app-verde-suave);
+  color: var(--app-verde);
+}
+
+.app-fila span,
+.app-tarjeta p,
+.app-lista-datos dd,
+.app-estado,
+#pregunta-confirmacion {
+  overflow-wrap: anywhere;
+}
+
+.app-periodos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--app-linea);
+  border-radius: 12px;
+  background: var(--app-fondo);
+}
+
+.app-periodos button {
+  padding-inline: 4px;
+  font-size: 13px;
+}
+
+.app-periodos button[aria-pressed='true'] {
+  background: var(--app-marca);
+  color: #fff;
+}
+
+.app-tarjeta summary {
+  align-content: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.app-lista-datos {
+  display: grid;
+  gap: 10px;
+}
+
+.app-lista-datos dd {
+  font-weight: 700;
+}
+
+/* Barra inferior y ventanas */
+.app-barra {
+  position: fixed;
+  z-index: 2;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  width: min(100%, var(--app-ancho));
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--app-linea);
+  background: #fff;
+}
+
+.app-barra a {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 3px;
+  min-height: 58px;
+  border-radius: 10px;
+  color: var(--app-secundario);
+  font-size: clamp(10px, 2.8vw, 12px);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.app-barra a span {
+  display: grid;
+  place-items: center;
+  width: min(100%, 48px);
+  height: 29px;
+  border-radius: 12px;
+}
+
+.app-barra a[aria-current='page'] {
+  color: #4424cc;
+}
+
+.app-barra a[aria-current='page'] span {
+  background: var(--app-suave);
+}
+
+.app-barra svg,
+.app-icono-boton svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app-iconos {
+  display: none;
+}
+
+.demo-movil :focus-visible {
+  outline: 2px solid var(--app-marca);
+  outline-offset: 2px;
+}
+
+.demo-movil dialog {
+  width: min(calc(100% - 24px), 500px);
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 16px;
+  border: 1px solid var(--app-linea);
+  border-radius: 18px;
+  background: var(--app-fondo);
+  color: var(--app-tinta);
+}
+
+.demo-movil dialog::backdrop {
+  background: #14112b99;
+}
+
+.demo-movil dialog h2 {
+  margin-bottom: 8px;
+}
+
+.demo-movil dialog .app-ancho,
+.demo-movil dialog .app-acciones {
+  margin-top: 8px;
+}
+
+.app-recibo {
+  padding: 18px 14px 25px;
+  border: 1px solid var(--app-linea);
+  border-radius: 16px 0 8px 8px;
+  background:
+    url('../../assets/img/demo/pliegue.svg') right top no-repeat,
+    url('../../assets/img/demo/borde-recibo.svg') center bottom repeat-x,
+    #fff;
+}
+
+#detalle-monto {
+  display: block;
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+#detalle-origen {
+  margin: 6px 0 14px;
+  text-align: center;
+  color: var(--app-secundario);
+}
+
+.app-recibo .app-lista-datos {
+  padding-top: 12px;
+  background: url('../../assets/img/demo/separador-recibo.svg') left top repeat-x;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-vista:not([hidden]),
+  .demo-movil dialog[open] {
+    animation: entrar-vista 420ms ease-out both;
+  }
+
+  @keyframes entrar-vista {
+    from {
+      transform: translateY(6px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}

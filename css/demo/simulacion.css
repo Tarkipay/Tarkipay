@@ -1,0 +1,130 @@
+/* Controles de simulación */
+#demo .simulation-controls {
+  background: #f2f0f8;
+  border-top: 1px solid #eae6f2;
+  color: #514566;
+  max-height: min(500px, 60svh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#demo .simulation-controls > summary {
+  display: list-item;
+  cursor: pointer;
+  min-height: 38px;
+  align-content: center;
+  padding: 6px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f2f0f8;
+}
+#demo .simulation-controls > summary > span {
+  font-size: 10px;
+  font-weight: 400;
+  margin-left: 12px;
+  color: #686277;
+}
+#demo .simulation-body {
+  padding: 0 20px 16px;
+}
+#demo .simulation-body > .demo-simulation-tools {
+  padding: 8px 0;
+  border: 0;
+  flex-wrap: wrap;
+}
+#demo .simulation-grid {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+#demo .simulation-grid > .form-group {
+  flex: 1;
+  min-width: 130px;
+}
+#demo .simulation-grid .btn {
+  min-height: 42px;
+}
+#demo .simulation-session {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+}
+#demo .simulation-body p {
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 8px 0;
+}
+#demo #sim-events p {
+  padding-block: 6px;
+  border-bottom: 1px solid #e4dded;
+  margin: 0;
+}
+#demo .simulation-body select {
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  #demo .simulation-controls {
+    max-height: none;
+    overflow: visible;
+  }
+  #demo .simulation-body {
+    padding: 0 12px 12px;
+  }
+  #demo .simulation-controls > summary {
+    position: static;
+    min-height: 44px;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+  #demo .simulation-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #demo .simulation-grid > .form-group {
+    min-width: 0;
+  }
+  #demo .simulation-grid select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  #demo .simulation-grid > .btn {
+    width: 100%;
+    grid-column: 1/-1;
+  }
+  #demo .simulation-body > .demo-simulation-tools {
+    display: grid;
+  }
+  #demo .demo-identities {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  #demo .demo-identities {
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  #demo .demo-identities label[for='demo-identity'],
+  #demo .demo-identities label[for='demo-business'] {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  #demo .demo-identities select {
+    grid-column: 2;
+    grid-row: auto;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #demo .demo-identities label[for='demo-business'],
+  #demo #demo-business {
+    grid-row: 2;
+  }
+}

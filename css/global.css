@@ -1,0 +1,275 @@
+/* ==========================================================================
+   GLOBAL.CSS - FUENTES LOCALES, DESIGN TOKENS Y ESTILOS BASE
+   ========================================================================== */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/plus-jakarta-sans-400.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/plus-jakarta-sans-500.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/plus-jakarta-sans-600.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/plus-jakarta-sans-700.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../assets/fonts/plus-jakarta-sans-800.ttf") format("truetype");
+}
+
+:root {
+  /* Tokens de Color Primarios y Acentos */
+  --indigo-primary: #5B3DF5;
+  --indigo-hover: #472AD9;
+  --indigo-soft: #EFEAFF;
+  --blue-secondary: #146EF5;
+  --teal-accent: #0E9384;
+  --teal-soft: #E6F6F4;
+  --teal-bright: #16C8C0;
+  --green-positive: #067647;
+  --green-soft: #E8F6EE;
+  --amber-warning: #B54708;
+  --amber-soft: #FDF3E7;
+  --red-error: #B42318;
+  --red-soft: #FEF2F2;
+
+  /* Superficies y Neutros */
+  --bg-page: #F6F8FC;
+  --surface-white: #FFFFFF;
+  --dark-banner: #130F2E;
+  --purple-night: #17102F;
+  --purple-depth: #2C195B;
+  --pearl-shade: #EDF0F6;
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --text-dimmed: #5D6072;
+  --border-light: #E2E8F0;
+
+  /* Elevaciones, Bordes y Radios */
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  letter-spacing: -.04em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue-secondary);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 112px 0;
+}
+
+.bg-white {
+  background-color: var(--surface-white);
+}
+
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-12 { margin-bottom: 12px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-20 { margin-bottom: 20px; }
+.mb-24 { margin-bottom: 24px; }
+.block { display: block; }
+.text-muted { color: var(--text-muted); }
+.text-small { font-size: 14px; }
+
+/* Botones Globales */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background-color: var(--indigo-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--indigo-hover);
+}
+
+.btn-secondary {
+  background-color: var(--surface-white);
+  color: var(--indigo-primary);
+  border-color: var(--border-light);
+}
+
+.btn-secondary:hover {
+  background-color: var(--indigo-soft);
+}
+
+.btn-danger {
+  background-color: var(--red-soft);
+  color: var(--red-error);
+  border-color: #FCA5A5;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--indigo-primary);
+  border: 1px solid var(--indigo-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--indigo-soft);
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--blue-secondary);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  min-height: 36px;
+  padding: 4px 8px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Tarjetas Base */
+.card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Badges de Estado */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-badge.positive {
+  background-color: var(--green-soft);
+  color: var(--green-positive);
+}
+
+.status-badge.warning {
+  background-color: var(--amber-soft);
+  color: var(--amber-warning);
+}
+
+.status-badge.verified {
+  background-color: var(--teal-soft);
+  color: var(--teal-accent);
+}
+
+.status-badge.error,
+.status-badge.negative {
+  background-color: var(--red-soft);
+  color: var(--red-error);
+}
+
+/* Skip link de accesibilidad */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: var(--indigo-primary);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  z-index: 1000;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}

@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Demo móvil | TarkiPay</title>
+    <link rel="icon" href="../assets/img/1.png" />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/demo/movil.css" />
+    <script src="../js/demo/demo-core.js" defer></script>
+    <script src="../js/demo/ejemplos.js" defer></script>
+    <script src="../js/demo/entradas.js" defer></script>
+    <script src="../js/demo/demo-movil.js" defer></script>
+  </head>
+  <body class="demo-movil">
+    <div class="app-demo">
+      <header class="app-cabecera">
+        <a href="../index.html#inicio" aria-label="Volver a la landing">
+          <img src="../assets/img/2.png" width="160" height="50" alt="TarkiPay" />
+        </a>
+        <a class="app-icono-boton" href="#ajustes" aria-label="Abrir ajustes">
+          <svg aria-hidden="true"><use href="#ico-ajustes" /></svg>
+        </a>
+      </header>
+
+      <main class="app-contenido">
+        <!-- Inicio e historial -->
+        <section id="hoy" class="app-vista" aria-labelledby="titulo-hoy">
+          <div class="app-encabezado">
+            <h1 id="titulo-hoy" tabindex="-1">Hola, <span id="saludo">Elena</span></h1>
+            <p><span data-negocio>Bodega La Esquina</span> · Administración</p>
+          </div>
+          <div class="app-ficha">
+            <h2>Monto detectado hoy</h2>
+            <strong id="total-hoy"></strong>
+            <p id="cantidad-hoy"></p>
+            <p>Un aviso no confirma un abono.</p>
+          </div>
+          <div class="app-dos-columnas">
+            <div class="app-metrica"><strong id="avisos-hoy"></strong> Avisos detectados</div>
+            <div class="app-metrica app-metrica-verde"><strong id="equipo-hoy"></strong> En turno</div>
+          </div>
+          <div class="app-dos-columnas app-acciones">
+            <button type="button" class="app-boton app-suave" data-abrir="filtros">Buscar aviso</button>
+            <button type="button" id="actualizar-avisos" class="app-boton app-blanco">
+              Actualizar <small id="ultima-actualizacion"></small>
+            </button>
+          </div>
+          <div class="app-titulo-fila">
+            <h2>Últimos avisos</h2>
+            <button type="button" id="simular-aviso" class="app-boton app-suave">Simular aviso</button>
+          </div>
+          <p id="estado-avisos" class="app-estado" role="status"></p>
+          <div id="resumen-filtros" class="app-titulo-fila" hidden>
+            <small id="filtros-activos"></small>
+            <button type="button" class="app-boton app-suave" data-limpiar>Limpiar filtros</button>
+          </div>
+          <ul id="lista-avisos" class="app-lista"></ul>
+        </section>
+
+        <section id="historial" class="app-vista" aria-labelledby="titulo-historial" hidden>
+          <div class="app-encabezado">
+            <h1 id="titulo-historial" tabindex="-1">Historial</h1>
+            <p data-negocio>Bodega La Esquina</p>
+          </div>
+          <div class="app-periodos" role="group" aria-label="Período de avisos">
+            <button type="button" data-periodo="day" aria-pressed="true">Día</button>
+            <button type="button" data-periodo="week" aria-pressed="false">Semana</button>
+            <button type="button" data-periodo="month" aria-pressed="false">Mes</button>
+            <button type="button" data-periodo="range" aria-pressed="false">Rango</button>
+          </div>
+          <div class="app-ficha app-ficha-oscura">
+            <h2 id="fechas-periodo"></h2>
+            <strong id="total-periodo"></strong>
+            <p id="cantidad-periodo"></p>
+          </div>
+          <details class="app-tarjeta">
+            <summary>Desglose por billetera</summary>
+            <dl id="desglose" class="app-lista-datos"></dl>
+          </details>
+          <ul id="lista-historial" class="app-lista"></ul>
+        </section>
+
+        <!-- Equipo y dispositivos -->
+        <section id="equipo" class="app-vista" aria-labelledby="titulo-equipo" hidden>
+          <div class="app-encabezado">
+            <h1 id="titulo-equipo" tabindex="-1">Tu equipo</h1>
+            <p>Accesos y turnos</p>
+          </div>
+          <div class="app-metrica"><strong id="accesos-equipo"></strong> Accesos vigentes</div>
+          <button type="button" class="app-boton app-primario app-ancho" data-abrir="invitacion">
+            Invitar a una persona
+          </button>
+          <p id="estado-equipo" class="app-estado" role="status"></p>
+          <ul id="lista-equipo" class="app-lista app-lista-separada"></ul>
+          <div id="invitaciones" class="app-lista-separada"></div>
+        </section>
+
+        <section id="cajitas" class="app-vista" aria-labelledby="titulo-cajitas" hidden>
+          <div class="app-encabezado">
+            <h1 id="titulo-cajitas" tabindex="-1">Tus dispositivos</h1>
+            <p>Captura y comunicación</p>
+          </div>
+          <div class="app-metrica app-metrica-verde app-box">
+            <div>
+              <h2>Box Mostrador</h2>
+              <strong id="estado-box"></strong><small id="ultima-senal-box"></small>
+            </div>
+            <img src="../assets/img/demo/box.svg" width="82" height="116" alt="" />
+          </div>
+          <button type="button" class="app-fila app-fila-enlace" data-abrir="fuentes">
+            <span>Teléfono receptor <small id="estado-captura"></small></span
+            ><span aria-hidden="true">›</span>
+          </button>
+          <ul id="lista-box" class="app-lista app-lista-separada"></ul>
+          <button type="button" class="app-boton app-primario app-ancho" data-abrir="vincular-box">
+            Vincular otro Box
+          </button>
+          <p id="estado-dispositivos" class="app-estado" role="status"></p>
+        </section>
+
+        <!-- Ajustes -->
+        <section id="ajustes" class="app-vista" aria-labelledby="titulo-ajustes" hidden>
+          <div class="app-encabezado">
+            <h1 id="titulo-ajustes" tabindex="-1">Ajustes</h1>
+            <p>Demo con datos ficticios</p>
+          </div>
+          <div class="app-lista-separada">
+            <button type="button" class="app-fila app-fila-enlace" data-abrir="perfil">
+              <span><strong data-negocio>Bodega La Esquina</strong><small>Perfil del negocio</small></span
+              ><span aria-hidden="true">›</span>
+            </button>
+            <button type="button" class="app-fila app-fila-enlace" data-abrir="fuentes">
+              <span>Captura de notificaciones <small>Permiso y billeteras</small></span
+              ><span aria-hidden="true">›</span>
+            </button>
+            <label class="app-fila app-fila-enlace app-switch">
+              <span>Sonido de los avisos</span><input id="sonido" type="checkbox" />
+            </label>
+            <details class="app-tarjeta">
+              <summary>Ayuda y privacidad</summary>
+              <p>La demo usa datos de ejemplo. Para confirmar un abono, abre tu billetera.</p>
+            </details>
+            <button type="button" class="app-boton app-suave app-ancho" id="restablecer">
+              Restablecer demo
+            </button>
+            <a class="app-boton app-blanco app-ancho" href="../index.html#inicio">Volver a la landing</a>
+          </div>
+          <p id="estado-ajustes" class="app-estado" role="status"></p>
+        </section>
+      </main>
+
+      <nav class="app-barra" aria-label="Vistas de la demo">
+        <a href="#hoy" aria-current="page"
+          ><span
+            ><svg aria-hidden="true"><use href="#ico-inicio" /></svg></span
+          >Inicio</a
+        >
+        <a href="#historial"
+          ><span
+            ><svg aria-hidden="true"><use href="#ico-historial" /></svg></span
+          >Historial</a
+        >
+        <a href="#equipo"
+          ><span
+            ><svg aria-hidden="true"><use href="#ico-equipo" /></svg></span
+          >Equipo</a
+        >
+        <a href="#cajitas"
+          ><span
+            ><svg aria-hidden="true"><use href="#ico-box" /></svg></span
+          >Dispositivos</a
+        >
+        <a href="#ajustes"
+          ><span
+            ><svg aria-hidden="true"><use href="#ico-ajustes" /></svg></span
+          >Ajustes</a
+        >
+      </nav>
+    </div>
+
+    <!-- Formularios y detalles -->
+    <dialog id="filtros" aria-labelledby="titulo-filtros">
+      <h2 id="titulo-filtros">Buscar aviso</h2>
+      <form id="busqueda-avisos">
+        <label for="buscar-monto">Monto en soles</label>
+        <input id="buscar-monto" type="text" inputmode="decimal" placeholder="20,50" autocomplete="off" />
+        <label for="buscar-aviso">Nombre recibido</label>
+        <input id="buscar-aviso" type="search" placeholder="Ej. María" autocomplete="off" />
+        <div class="app-dos-columnas">
+          <div><label for="hora-desde">Desde</label><input id="hora-desde" type="time" /></div>
+          <div><label for="hora-hasta">Hasta</label><input id="hora-hasta" type="time" /></div>
+        </div>
+        <label for="filtrar-billetera">Billetera</label>
+        <select id="filtrar-billetera">
+          <option value="all">Todas</option>
+          <option>Yape</option>
+          <option>Plin</option>
+        </select>
+        <p class="app-error" role="alert"></p>
+        <button type="submit" class="app-boton app-primario app-ancho">Buscar</button>
+        <div class="app-dos-columnas app-acciones">
+          <button type="button" class="app-boton app-suave" data-limpiar>Limpiar filtros</button>
+          <button type="button" class="app-boton app-blanco" data-cerrar>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="detalle-aviso" aria-labelledby="titulo-detalle">
+      <h2 id="titulo-detalle">Detalle del aviso</h2>
+      <div class="app-recibo">
+        <strong id="detalle-monto"></strong>
+        <p id="detalle-origen"></p>
+        <dl class="app-lista-datos">
+          <div>
+            <dt>Nombre recibido</dt>
+            <dd id="detalle-nombre"></dd>
+          </div>
+          <div>
+            <dt>Identificador</dt>
+            <dd id="detalle-codigo"></dd>
+          </div>
+        </dl>
+      </div>
+      <p class="app-descripcion">Comprueba el ingreso en la billetera receptora.</p>
+      <button type="button" class="app-boton app-primario app-ancho" data-cerrar>Volver a los avisos</button>
+    </dialog>
+
+    <dialog id="rango" aria-labelledby="titulo-rango">
+      <h2 id="titulo-rango">Elige un período</h2>
+      <form id="form-rango">
+        <label for="mes-inicio">Mes inicial</label><input id="mes-inicio" type="month" required />
+        <label for="mes-fin">Mes final</label><input id="mes-fin" type="month" required />
+        <p class="app-error" role="alert"></p>
+        <button type="submit" class="app-boton app-primario app-ancho">Ver historial</button>
+        <button type="button" class="app-boton app-blanco app-ancho" data-cerrar>Cancelar</button>
+      </form>
+    </dialog>
+
+    <dialog id="invitacion" aria-labelledby="titulo-invitacion">
+      <h2 id="titulo-invitacion">Invita a tu equipo</h2>
+      <form id="form-invitacion">
+        <label for="nombre-invitado">Nombre del integrante</label
+        ><input id="nombre-invitado" type="text" required maxlength="100" />
+        <label for="alcance-invitacion">Historial permitido</label>
+        <select id="alcance-invitacion">
+          <option value="today">Solo hoy</option>
+          <option value="week">Esta semana</option>
+          <option value="month">Este mes</option>
+        </select>
+        <p class="app-descripcion">Lunes a sábado · 09:00–18:00</p>
+        <p class="app-error" role="alert"></p>
+        <button type="submit" class="app-boton app-primario app-ancho">Generar código</button>
+        <button type="button" class="app-boton app-blanco app-ancho" data-cerrar>Cancelar</button>
+      </form>
+    </dialog>
+
+    <dialog id="integrante" aria-labelledby="nombre-integrante">
+      <h2 id="nombre-integrante"></h2>
+      <p id="acceso-integrante" class="app-descripcion"></p>
+      <form id="form-integrante">
+        <label for="alcance-integrante">Historial permitido</label>
+        <select id="alcance-integrante">
+          <option value="today">Solo hoy</option>
+          <option value="week">Esta semana</option>
+          <option value="month">Este mes</option>
+        </select>
+        <div class="app-dos-columnas">
+          <div>
+            <label for="turno-inicio">Inicio del turno</label><input id="turno-inicio" type="time" required />
+          </div>
+          <div><label for="turno-fin">Fin del turno</label><input id="turno-fin" type="time" required /></div>
+        </div>
+        <p class="app-error" role="alert"></p>
+        <button type="submit" class="app-boton app-primario app-ancho">Guardar cambios</button>
+        <button type="button" class="app-boton app-peligro app-ancho" id="retirar-integrante">
+          Retirar acceso
+        </button>
+      </form>
+      <button type="button" class="app-boton app-blanco app-ancho" data-cerrar>Cerrar</button>
+    </dialog>
+
+    <dialog id="fuentes" aria-labelledby="titulo-fuentes">
+      <h2 id="titulo-fuentes">Captura de avisos</h2>
+      <form id="form-fuentes">
+        <label class="app-fila app-fila-enlace app-switch"
+          >Receptor virtual <input id="captura-permiso" type="checkbox"
+        /></label>
+        <label class="app-fila app-fila-enlace app-switch"
+          >Yape <input id="captura-yape" type="checkbox"
+        /></label>
+        <label class="app-fila app-fila-enlace app-switch"
+          >Plin <input id="captura-plin" type="checkbox"
+        /></label>
+        <p class="app-error" role="alert"></p>
+        <button type="submit" class="app-boton app-primario app-ancho">Guardar fuentes</button>
+        <button type="button" class="app-boton app-blanco app-ancho" data-cerrar>Cancelar</button>
+      </form>
+    </dialog>
+
+    <dialog id="vincular-box" aria-labelledby="titulo-vincular-box">
+      <h2 id="titulo-vincular-box">Vincula tu Box</h2>
+      <p class="app-descripcion">Genera un código e ingrésalo para probar la vinculación.</p>
+      <form id="form-vincular-box">
+        <button type="button" id="crear-codigo-box" class="app-boton app-suave app-ancho">
+          Generar código de ejemplo
+        </button>
+        <p id="codigo-box-ejemplo" class="app-estado" role="status"></p>
+        <label for="codigo-box">Código de vinculación</label>
+        <input id="codigo-box" type="text" inputmode="numeric" autocomplete="off" required />
+        <p class="app-error" role="alert"></p>
+        <button type="submit" class="app-boton app-primario app-ancho">Continuar</button>
+        <button type="button" class="app-boton app-blanco app-ancho" data-cerrar>Cancelar</button>
+      </form>
+    </dialog>
+
+    <dialog id="detalle-box" aria-labelledby="titulo-detalle-box">
+      <h2 id="titulo-detalle-box"></h2>
+      <p id="detalle-estado-box" class="app-descripcion"></p>
+      <button type="button" class="app-boton app-suave app-ancho" id="probar-box">Probar comunicación</button>
+      <button type="button" class="app-boton app-suave app-ancho" id="conectar-box"></button>
+      <p id="respuesta-box" class="app-estado" role="status"></p>
+      <button type="button" class="app-boton app-blanco app-ancho" data-cerrar>Cerrar</button>
+    </dialog>
+
+    <dialog id="perfil" aria-labelledby="titulo-perfil">
+      <h2 id="titulo-perfil">Perfil del negocio</h2>
+      <form id="form-perfil">
+        <label for="nombre-negocio">Negocio</label
+        ><input id="nombre-negocio" type="text" required maxlength="100" />
+        <label for="nombre-admin">Responsable</label
+        ><input id="nombre-admin" type="text" required maxlength="100" />
+        <p class="app-error" role="alert"></p>
+        <button type="submit" class="app-boton app-primario app-ancho">Guardar perfil</button>
+        <button type="button" class="app-boton app-blanco app-ancho" data-cerrar>Cancelar</button>
+      </form>
+    </dialog>
+
+    <dialog id="confirmacion" aria-labelledby="pregunta-confirmacion">
+      <h2 id="pregunta-confirmacion"></h2>
+      <form id="form-confirmacion">
+        <p class="app-error" role="alert"></p>
+        <button type="submit" id="confirmar-accion" class="app-boton app-primario app-ancho">
+          Confirmar
+        </button>
+        <button type="button" class="app-boton app-blanco app-ancho" data-cerrar autofocus>Cancelar</button>
+      </form>
+    </dialog>
+
+    <template id="fila-aviso">
+      <li>
+        <button type="button" class="app-fila">
+          <span class="app-origen" aria-hidden="true"></span>
+          <span
+            ><strong class="app-remitente"></strong><small class="app-origen-aviso"></small
+            ><small class="app-estado-aviso"></small
+          ></span>
+          <span class="app-fila-importe"
+            ><strong class="app-monto"></strong><small class="app-hora"></small
+          ></span>
+        </button>
+      </li>
+    </template>
+
+    <svg class="app-iconos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="ico-inicio" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10" /></symbol>
+      <symbol id="ico-historial" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 3" />
+      </symbol>
+      <symbol id="ico-equipo" viewBox="0 0 24 24">
+        <circle cx="10" cy="8" r="3" />
+        <path d="M4 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m1 3a4 4 0 0 1 3 4v2" />
+      </symbol>
+      <symbol id="ico-box" viewBox="0 0 24 24">
+        <path d="M3 18h10M5 15V5h13v3" />
+        <rect x="15" y="10" width="6" height="10" rx="1" />
+      </symbol>
+      <symbol id="ico-ajustes" viewBox="0 0 24 24">
+        <path
+          d="m9 4 .6-2h4.8l.6 2 1.5.9 2-.5 2.4 4.1-1.4 1.5v1.9l1.4 1.5-2.4 4.1-2-.5-1.5.9-.6 2H9.6l-.6-2-1.5-.9-2 .5-2.4-4.1L4.5 12v-2L3.1 8.5l2.4-4.1 2 .5z"
+          transform="translate(0 1)"
+        />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+    </svg>
+  </body>
+</html>

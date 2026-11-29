@@ -1,0 +1,85 @@
+/* Destinos de la landing móvil */
+@media (max-width: 680px), (max-width: 940px) and (pointer: coarse) {
+  html:has(.landing-por-secciones) {
+    scroll-behavior: auto;
+  }
+
+  .landing-por-secciones [data-vista-oculta],
+  .landing-por-secciones .demo-solo-escritorio {
+    display: none;
+  }
+
+  .landing-seccion-interior #landing-content {
+    padding-top: 72px;
+  }
+
+  .landing-por-secciones .fade-in-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .landing-por-secciones #main-nav a[aria-current='location'] {
+    background: #ffffff24;
+  }
+
+  .landing-por-secciones #main-nav .nav-actions {
+    padding-top: 0;
+  }
+
+  .landing-por-secciones #main-nav a {
+    min-height: 48px;
+  }
+
+  .navegacion-secciones:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px clamp(14px, 4vw, 24px);
+    border-top: 1px solid #e6e2f0;
+  }
+
+  .navegacion-secciones a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 8px 12px;
+    border: 1px solid #e4ddfa;
+    border-radius: 12px;
+    background: #f4efff;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--indigo-primary);
+    text-decoration: none;
+  }
+
+  .navegacion-secciones .seccion-siguiente {
+    grid-column: 2;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .navegacion-secciones a:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .landing-por-secciones .footer-top-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-block: 16px;
+  }
+
+  .landing-por-secciones .site-footer {
+    padding-bottom: 16px;
+  }
+
+  .landing-por-secciones .footer-bottom-bar {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .landing-por-secciones .footer-statement,
+  .landing-por-secciones .footer-top-grid > :not(:last-child) {
+    display: none;
+  }
+}

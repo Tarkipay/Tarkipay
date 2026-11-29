@@ -1,0 +1,491 @@
+/* Portada */
+
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding: 124px 0 0;
+  background-color: var(--purple-night);
+  color: #FFFFFF;
+}
+
+.hero-lightfield {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 48% 58%, rgba(76, 42, 203, 0.63) 0%, rgba(46, 25, 91, 0.31) 38%, #17102F 72%);
+}
+
+.aurora-curve {
+  position: absolute;
+  left: -18%;
+  bottom: -250px;
+  width: 145%;
+  height: 520px;
+  border-radius: 48% 52% 0 0 / 72% 85% 0 0;
+  background: #7355FF;
+  transform: rotate(-8deg);
+  filter: blur(42px);
+  box-shadow: 0 -48px 100px rgba(91, 61, 245, 0.5);
+}
+
+.aurora-accent {
+  position: absolute;
+  width: 340px;
+  height: 110px;
+  right: 8%;
+  bottom: 150px;
+  background: radial-gradient(ellipse, rgba(22, 200, 192, 0.7) 0%, rgba(22, 200, 192, 0) 72%);
+  transform: rotate(-14deg);
+  filter: blur(25px);
+}
+
+.pearl-shore {
+  position: absolute;
+  width: 155%;
+  height: 440px;
+  bottom: -292px;
+  left: -26%;
+  border-radius: 48% 52% 0 0 / 68% 82% 0 0;
+  background: var(--bg-page);
+  transform: rotate(-7deg);
+  box-shadow: 0 -15px 48px rgba(230, 223, 255, 0.44);
+}
+
+.hero-section .hero-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  padding-bottom: 58px;
+  align-items: center;
+}
+
+.hero-content {
+  padding: 0;
+  max-width: 850px;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: clamp(48px, 5vw, 72px);
+  line-height: 1.04;
+  max-width: 880px;
+  margin: 0 auto 22px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.hero-content h1 span {
+  display: block;
+  font-size: clamp(22px, 2.3vw, 32px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+  margin-top: 17px;
+  color: #E5DBFA;
+}
+
+.hero-content .hero-lead {
+  max-width: 570px;
+  margin: 0 auto 28px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #DDD3F0;
+}
+
+.hero-cta-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.hero-section .btn {
+  min-height: 48px;
+  padding: 13px 23px;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+.hero-section .btn-primary {
+  color: #FFFFFF;
+  background-color: var(--indigo-primary);
+  border-color: var(--indigo-primary);
+}
+
+.hero-section .btn-primary:hover {
+  background-color: #7356FF;
+}
+
+.hero-section .btn-secondary {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.hero-section .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Figura del Producto y TarkiBox */
+.hero-product {
+  position: relative;
+  width: min(930px, 100%);
+  margin: 10px auto 0;
+  padding: 0;
+  align-self: center;
+}
+
+.hero-product img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 35px rgba(11, 6, 24, 0.3));
+  position: relative;
+  z-index: 1;
+}
+
+.hero-product figcaption {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  color: #201B35;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  text-align: center;
+}
+
+.hero-product figcaption>span {
+  color: var(--text-dimmed);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Chips Flotantes de Características */
+#inicio .hero-feature {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  max-width: 180px;
+  color: #F0EAFB;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+#inicio .hero-feature svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: var(--teal-bright);
+}
+
+#inicio .hero-feature-screen {
+  left: -110px;
+  top: 26%;
+}
+
+#inicio .hero-feature-sound {
+  right: -130px;
+  top: 37%;
+}
+
+#inicio .hero-feature-team {
+  left: -135px;
+  top: 58%;
+}
+
+#inicio .hero-feature-keys {
+  right: -138px;
+  top: 50%;
+}
+
+/* Media Queries Responsivas del Hero */
+@media (max-width: 1100px) {
+  #inicio .hero-feature {
+    font-size: 11px;
+    gap: 7px;
+  }
+
+  #inicio .hero-feature-screen {
+    left: -72px;
+  }
+
+  #inicio .hero-feature-sound {
+    right: -87px;
+  }
+
+  #inicio .hero-feature-team {
+    left: -83px;
+  }
+
+  #inicio .hero-feature-keys {
+    right: -89px;
+  }
+}
+
+@media (max-width: 800px) {
+  #inicio .hero-product {
+    margin-top: 30px;
+  }
+
+  #inicio .hero-feature-screen,
+  #inicio .hero-feature-sound {
+    top: 0;
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  #inicio .hero-feature-screen {
+    left: 5%;
+  }
+
+  #inicio .hero-feature-sound {
+    right: 4%;
+  }
+
+  #inicio .hero-feature-team,
+  #inicio .hero-feature-keys {
+    display: none;
+  }
+
+  #inicio .hero-feature svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  #inicio .hero-content .hero-lead {
+    font-size: 14px;
+    max-width: 480px;
+    margin-bottom: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  #inicio .hero-content .hero-lead {
+    font-size: 13px;
+    max-width: 34ch;
+  }
+
+  #inicio .hero-product {
+    margin-top: 32px;
+  }
+
+  #inicio .hero-feature-screen {
+    left: 0;
+  }
+
+  #inicio .hero-feature-sound {
+    right: 0;
+  }
+}
+
+@media (max-width: 350px) {
+  #inicio .hero-feature {
+    font-size: 10px;
+  }
+
+  #inicio .hero-feature-screen,
+  #inicio .hero-feature-sound {
+    gap: 4px;
+  }
+}
+
+/* ==========================================================================
+   ANIMACIONES DE ENTRADA LATERAL REPETIBLES DEL HERO
+   ========================================================================== */
+
+@keyframes heroSlideFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-64px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroSlideFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(64px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#inicio .hero-content h1,
+#inicio .hero-content h1 span,
+#inicio .hero-content .hero-lead,
+#inicio .hero-cta-group {
+  opacity: 0;
+  animation: none;
+}
+
+/* Estado activo al entrar al viewport */
+#inicio.hero-animate .hero-content h1 {
+  animation: heroSlideFromLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+#inicio.hero-animate .hero-content h1 span {
+  animation: heroSlideFromRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+#inicio.hero-animate .hero-content .hero-lead {
+  animation: heroSlideFromLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+}
+
+#inicio.hero-animate .hero-cta-group {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-section .hero-content h1,
+  .hero-section .hero-content h1 span,
+  .hero-section .hero-content .hero-lead,
+  .hero-section .hero-cta-group {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@keyframes heroProductEntrance {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroProductFloat {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+/* Estado inicial antes de entrar en pantalla */
+#inicio .hero-product {
+  opacity: 0;
+  animation: none;
+  cursor: pointer;
+}
+
+/* Entrada escalonada tras los botones CTA y flotación continua */
+#inicio.hero-animate .hero-product {
+  animation:
+    heroProductEntrance 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both,
+    heroProductFloat 4.8s ease-in-out 1.8s infinite;
+}
+
+/* Transición fluida de la imagen al pasar el cursor */
+#inicio .hero-product img {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease;
+  will-change: transform, filter;
+}
+
+#inicio .hero-product:hover img {
+  transform: translateY(-8px) scale(1.035) rotate(-1.2deg);
+  filter:
+    drop-shadow(0 36px 46px rgba(11, 6, 24, 0.45)) drop-shadow(0 0 26px rgba(115, 85, 255, 0.35));
+}
+
+/* Chips flotantes alrededor del TarkiPay Box */
+#inicio .hero-feature {
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+#inicio.hero-animate .hero-feature-screen {
+  animation: heroSlideFromLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.05s both;
+}
+
+#inicio.hero-animate .hero-feature-sound {
+  animation: heroSlideFromRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
+}
+
+#inicio.hero-animate .hero-feature-team {
+  animation: heroSlideFromLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.25s both;
+}
+
+#inicio.hero-animate .hero-feature-keys {
+  animation: heroSlideFromRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.35s both;
+}
+
+/* Al pasar el cursor por el TarkiBox, los chips se expanden levemente hacia afuera */
+#inicio .hero-product:hover .hero-feature-screen,
+#inicio .hero-product:hover .hero-feature-team {
+  transform: translateX(-6px);
+  color: #FFFFFF;
+}
+
+#inicio .hero-product:hover .hero-feature-sound,
+#inicio .hero-product:hover .hero-feature-keys {
+  transform: translateX(6px);
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #inicio .hero-product,
+  #inicio .hero-feature {
+    opacity: 1;
+    animation: none !important;
+    transition: none;
+  }
+}
+/* Botones de portada en móvil */
+@media (max-width: 480px) {
+  #inicio .hero-cta-group {
+    gap: 8px;
+  }
+
+  #inicio .hero-cta-group .btn {
+    min-height: 44px;
+  }
+}
