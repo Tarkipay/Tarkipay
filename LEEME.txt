@@ -1,6 +1,6 @@
 TarkiPay
 
-Abrir en Visual Studio Code
+Abrir en Visual Studio Code.
 
 Abre esta carpeta y ejecuta index.html con Live Server. Si tienes Python,
 puedes iniciar el sitio desde esta carpeta con:
